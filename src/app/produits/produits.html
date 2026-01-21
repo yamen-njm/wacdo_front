@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-bordered">
+        @if(produits.length > 0) {
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ID Produit</th>
+            <th>Nom Produit</th>
+            <th>Prix Produit</th>
+            <th>Date Creation</th>
+          </tr>
+        </thead>
+        } @for (produit of produits;track produit.idProduit;let i = $index) {
+        <tbody>
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ produit.idProduit }}</td>
+            <td>{{ produit.nomProduit }}</td>
+            <td>{{ produit.prixProduit }}</td>
+            <td>{{ produit.dateCreation | date : 'shortDate' }}</td>
+          </tr>
+        </tbody>
+        } @empty {
+        <tbody>
+          <tr>
+            <td colspan="4" class="text-center">No products available.</td>
+          </tr>
+        </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>

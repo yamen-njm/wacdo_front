@@ -1,0 +1,6 @@
+<p>binding works!</p>
+<h2>{{ interpolatiionValue }}</h2>  
+<button [disabled]="status">Toggle Status</button>
+<button (click)="changeStatus()">Change Status</button>   
+<input [(ngModel)]="name" placeholder="Enter your name"/>
+<p>Your name is: {{ name }}</p>
